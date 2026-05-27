@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f6f9;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .container{
+      width:400px;
+      background:#fff;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .task-input{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+    }
+
+    .task-input input{
+      flex:1;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      outline:none;
+    }
+
+    .task-input button{
+      padding:10px 15px;
+      border:none;
+      background:#007bff;
+      color:#fff;
+      border-radius:6px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .task-input button:hover{
+      background:#0056b3;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    li{
+      background:#f1f1f1;
+      padding:12px;
+      border-radius:8px;
+      margin-bottom:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    li.completed span{
+      text-decoration:line-through;
+      color:gray;
+    }
+
+    .buttons{
+      display:flex;
+      gap:5px;
+    }
+
+    .complete-btn{
+      background:green;
+      color:white;
+      border:none;
+      padding:5px 10px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    .delete-btn{
+      background:red;
+      color:white;
+      border:none;
+      padding:5px 10px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    .empty{
+      text-align:center;
+      color:gray;
+      margin-top:10px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Task Manager</h1>
+
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Enter task..." />
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <p class="empty" id="emptyMsg">No tasks available</p>
+  </div>
+
+  <script>
+
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    function addTask() {
+
+      const taskText = taskInput.value.trim();
+
+      if(taskText === ""){
+        alert("Please enter a task");
+        return;
+      }
+
+      const li = document.createElement("li");
+
+      li.innerHTML = `
+        <span>${taskText}</span>
+
+        <div class="buttons">
+          <button class="complete-btn" onclick="toggleTask(this)">Done</button>
+          <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+        </div>
+      `;
+
+      taskList.appendChild(li);
+
+      taskInput.value = "";
+
+      updateEmptyMessage();
+    }
+
+    function toggleTask(button){
+
+      const li = button.parentElement.parentElement;
+
+      li.classList.toggle("completed");
+
+      button.innerText =
+        li.classList.contains("completed")
+        ? "Undo"
+        : "Done";
+    }
+
+    function deleteTask(button){
+
+      const li = button.parentElement.parentElement;
+
+      li.remove();
+
+      updateEmptyMessage();
+    }
+
+    function updateEmptyMessage(){
+
+      if(taskList.children.length === 0){
+        emptyMsg.style.display = "block";
+      }else{
+        emptyMsg.style.display = "none";
+      }
+    }
+
+  </script>
+
+</body>
+</html>
